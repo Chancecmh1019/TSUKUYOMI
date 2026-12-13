@@ -1,0 +1,2 @@
+# Licensing
+Private development build, not granted a public redistribution license. No official images, meshes, footage, audio or logos, and no third-party content assets. For bundled dependencies see THIRD_PARTY_NOTICES.txt (React, React DOM, Three, Motion and their runtime dependencies). Developer tools are not shipped in the browser. Preserve applicable notices in any future authorized distribution.
