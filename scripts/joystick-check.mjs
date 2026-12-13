@@ -1,0 +1,73 @@
+/* global document */
+import {chromium} from '@playwright/test';
+import assert from 'node:assert/strict';
+import {URL,pathToFileURL} from 'node:url';
+import process from 'node:process';
+import fs from 'node:fs';
+const root=/^https?:/.test(process.argv[2])?new URL(process.argv[2]):pathToFileURL(process.argv[2]),out=process.argv[3];
+const browser=await chromium.launch({executablePath:process.env.BROWSER_PATH,args:['--no-sandbox','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']});
+fs.mkdirSync(out,{recursive:true});
+const errors=[];
+const attach=p=>{p.on('pageerror',e=>errors.push(e.message));p.on('console',m=>{if(m.type()==='error')errors.push(m.text());});};
+async function open(p,zone,view){
+ const url=new URL(root);url.search='?zone='+zone+(view?'&view='+view:'');
+ await p.goto(url.href);
+ await p.locator(`canvas[data-ready=true][data-zone=${zone}][data-graphics=high]`).waitFor({timeout:45000});
+ await p.getByRole('button',{name:'ツクヨミへ入る'}).click();
+ return p.locator('canvas');
+}
+async function read(c){return (await c.getAttribute('data-position')).split(',').map(Number);}
+try{
+ const mobile=await browser.newContext({viewport:{width:430,height:785},hasTouch:true,isMobile:true,deviceScaleFactor:1.25,reducedMotion:'reduce'});
+ const p=await mobile.newPage();attach(p);
+ const c=await open(p,'garden');
+ await p.getByTestId('home').tap();
+ await p.locator('canvas[data-position="-7.00,18.00"]').waitFor();
+ const stick=p.getByTestId('joystick');await stick.waitFor();assert.equal(await stick.locator('button').count(),0);
+ const b=await stick.boundingBox();assert.ok(b.width>=100);
+ const cdp=await mobile.newCDPSession(p);
+ const point=(x,y,id)=>({x,y,id,radiusX:5,radiusY:5});
+ const cx=b.x+b.width/2,cy=b.y+b.height/2,r=b.width*.305;
+ const touch=(type,touchPoints)=>cdp.send('Input.dispatchTouchEvent',{type,touchPoints});
+ await touch('touchStart',[point(cx,cy,0)]);
+ await touch('touchMove',[point(cx,cy-2,0)]);
+ await p.waitForTimeout(200);assert.deepEqual(await read(c),[-7,18]);
+ await touch('touchMove',[point(cx,cy-r*.52,0)]);
+ const slow=Math.abs(Number((await stick.getAttribute('data-vector')).split(',')[1]));
+ assert.ok(slow>.37&&slow<.58,'part-throttle no button snapping');
+ await p.waitForFunction(()=>Number(document.querySelector('canvas')?.dataset.position?.split(',')[1])<17.95,null,{timeout:16000});
+ const yaw=await c.getAttribute('data-yaw');
+ await touch('touchStart',[point(cx,cy-r*.52,0),point(355,310,1)]);
+ await touch('touchMove',[point(cx+r*.88,cy-r,0),point(295,350,1)]);
+ await p.waitForFunction(()=>{const v=document.querySelector('[data-testid=joystick]')?.getAttribute('data-vector')?.split(',').map(Number);return v&&v[0]>.55&&v[1]<-.65;},null,{timeout:10000});
+ const [vx,vy]=(await stick.getAttribute('data-vector')).split(',').map(Number);
+ assert.ok(vx>.55&&vy<-.65&&Math.abs(Math.hypot(vx,vy)-1)<.005,'clamped diagonal full speed');
+ await p.waitForFunction(prev=>document.querySelector('canvas')?.dataset.yaw!==prev,yaw,{timeout:12000});
+ assert.equal(await stick.getAttribute('data-active'),'true');
+ await p.screenshot({path:out+'/01-analog-touch.png',timeout:42000});
+ await touch('touchEnd',[]);
+ await p.locator('[data-testid=joystick][data-active=false]').waitFor();
+ assert.equal(await stick.getAttribute('data-vector'),'0.000,0.000');
+ await p.waitForTimeout(140);const final=await read(c);
+ assert.ok(final[1]<17.95);
+ await p.waitForTimeout(420);assert.deepEqual(await read(c),final);
+ await p.getByTestId('map').tap();
+ await p.getByRole('button',{name:'ここへ移動: 屋根付き回廊'}).tap();
+ await p.locator('canvas[data-position="5.00,-5.00"]').waitFor();
+ await p.getByTestId('map').tap();
+ await p.getByRole('link',{name:'茶室・花影'}).tap();
+ await p.locator('canvas[data-zone=tea][data-ready=true]').waitFor();
+ await mobile.close();
+ const tablet=await browser.newContext({viewport:{width:996,height:650},hasTouch:true,isMobile:true,reducedMotion:'reduce'});
+ const t=await tablet.newPage();attach(t);await open(t,'dusk','duskPier');await t.getByTestId('joystick').waitFor();await tablet.close();
+ const desk=await browser.newContext({viewport:{width:1250,height:720},reducedMotion:'reduce'});
+ const d=await desk.newPage();attach(d);
+ const m=await open(d,'garden','gardenGallery');
+ assert.equal(await d.getByTestId('joystick').isVisible(),false);
+ await d.keyboard.down('d');
+ await d.waitForFunction(()=>Number(document.querySelector('canvas')?.dataset.position?.split(',')[0])>5.02,null,{timeout:16000});
+ await d.keyboard.up('d');assert.ok((await read(m))[0]>5.02);
+ await desk.close();
+ assert.deepEqual(errors,[]);
+ process.stdout.write('Analog deadzone, ramp, diagonal clamp, direct release, two simultaneous touches, tablet, map and keyboard verified.\n');
+}finally{await browser.close();}
