@@ -1,0 +1,425 @@
+{
+  "surfaces": [
+    {
+      "id": "arrival",
+      "rect": [
+        -5.1,
+        5.1,
+        30.78,
+        38.6
+      ],
+      "kind": "stone",
+      "boundary": "low-wall"
+    },
+    {
+      "id": "main-bridge",
+      "rect": [
+        -2.23,
+        2.23,
+        9.82,
+        31.15
+      ],
+      "kind": "wood",
+      "boundary": "timber"
+    },
+    {
+      "id": "court",
+      "rect": [
+        -17.94,
+        17.8,
+        -24.74,
+        9.98
+      ],
+      "kind": "court",
+      "boundary": "stone"
+    },
+    {
+      "id": "west-crossing",
+      "rect": [
+        -22.53,
+        -17.84,
+        -13.41,
+        -11.3
+      ],
+      "kind": "wood",
+      "boundary": "timber"
+    },
+    {
+      "id": "west-turn",
+      "rect": [
+        -22.53,
+        -20.61,
+        -13.35,
+        -7.64
+      ],
+      "kind": "wood",
+      "boundary": "timber"
+    },
+    {
+      "id": "west-deck",
+      "rect": [
+        -29.92,
+        -20.63,
+        -9.58,
+        -7.67
+      ],
+      "kind": "wood",
+      "boundary": "timber"
+    },
+    {
+      "id": "east-lookout",
+      "rect": [
+        17.68,
+        18.25,
+        -13.28,
+        -11.42
+      ],
+      "kind": "wood",
+      "boundary": "timber"
+    }
+  ],
+  "blockers": [
+    {
+      "name": "gate-west post",
+      "rect": [
+        -3.86,
+        -3.07,
+        7.6,
+        8.4
+      ]
+    },
+    {
+      "name": "gate-east post",
+      "rect": [
+        3.07,
+        3.86,
+        7.6,
+        8.4
+      ]
+    },
+    {
+      "name": "inner columns west",
+      "rect": [
+        -4.82,
+        -3.98,
+        -8.44,
+        -7.56
+      ]
+    },
+    {
+      "name": "inner columns east",
+      "rect": [
+        3.98,
+        4.82,
+        -8.44,
+        -7.56
+      ]
+    },
+    {
+      "name": "west shop front 1",
+      "rect": [
+        -17.85,
+        -12.25,
+        1.4,
+        8.33
+      ]
+    },
+    {
+      "name": "west shop front 2",
+      "rect": [
+        -17.85,
+        -12.34,
+        -8.57,
+        -0.91
+      ]
+    },
+    {
+      "name": "west shop front 3",
+      "rect": [
+        -17.94,
+        -12.95,
+        -24.26,
+        -15.5
+      ]
+    },
+    {
+      "name": "east shop front 1",
+      "rect": [
+        12.25,
+        17.8,
+        1.4,
+        8.33
+      ]
+    },
+    {
+      "name": "east shop front 2",
+      "rect": [
+        12.34,
+        17.8,
+        -8.57,
+        -0.91
+      ]
+    },
+    {
+      "name": "east shop front 3",
+      "rect": [
+        12.95,
+        17.8,
+        -24.26,
+        -15.5
+      ]
+    },
+    {
+      "name": "west garden at gate",
+      "rect": [
+        -14.55,
+        -12.36,
+        -1.18,
+        1.18
+      ]
+    },
+    {
+      "name": "east garden at gate",
+      "rect": [
+        12.36,
+        14.55,
+        -1.18,
+        1.18
+      ]
+    },
+    {
+      "name": "west garden by path",
+      "rect": [
+        -14.6,
+        -12.31,
+        -15.86,
+        -13.84
+      ]
+    },
+    {
+      "name": "east garden by path",
+      "rect": [
+        12.31,
+        14.6,
+        -15.86,
+        -13.84
+      ]
+    },
+    {
+      "name": "west terrace shrub planters",
+      "rect": [
+        -14.39,
+        -12.42,
+        8.34,
+        9.86
+      ]
+    },
+    {
+      "name": "east terrace shrub planters",
+      "rect": [
+        12.42,
+        14.39,
+        8.34,
+        9.86
+      ]
+    },
+    {
+      "name": "west bench",
+      "rect": [
+        -6.3,
+        -4.61,
+        -7.14,
+        -6.38
+      ]
+    },
+    {
+      "name": "east bench",
+      "rect": [
+        5.62,
+        7.26,
+        -19.02,
+        -18.41
+      ]
+    },
+    {
+      "name": "roof gate west north column",
+      "rect": [
+        -4.5,
+        -3.77,
+        -1.54,
+        -0.81
+      ]
+    },
+    {
+      "name": "roof gate west south column",
+      "rect": [
+        -4.5,
+        -3.77,
+        0.81,
+        1.54
+      ]
+    },
+    {
+      "name": "roof gate east north column",
+      "rect": [
+        3.77,
+        4.5,
+        -1.54,
+        -0.81
+      ]
+    },
+    {
+      "name": "roof gate east south column",
+      "rect": [
+        3.77,
+        4.5,
+        0.81,
+        1.54
+      ]
+    },
+    {
+      "name": "small lantern gallery post",
+      "rect": [
+        -7.359,
+        -7.121,
+        -1.91,
+        -1.69
+      ]
+    },
+    {
+      "name": "small lantern gallery post",
+      "rect": [
+        -5.999,
+        -5.761,
+        -1.91,
+        -1.69
+      ]
+    },
+    {
+      "name": "small lantern gallery post",
+      "rect": [
+        -7.689,
+        -7.451,
+        -7.31,
+        -7.09
+      ]
+    },
+    {
+      "name": "small lantern gallery post",
+      "rect": [
+        -6.329,
+        -6.091,
+        -7.31,
+        -7.09
+      ]
+    },
+    {
+      "name": "small lantern gallery post",
+      "rect": [
+        -7.359,
+        -7.121,
+        -14.31,
+        -14.09
+      ]
+    },
+    {
+      "name": "small lantern gallery post",
+      "rect": [
+        -5.999,
+        -5.761,
+        -14.31,
+        -14.09
+      ]
+    },
+    {
+      "name": "small lantern gallery post",
+      "rect": [
+        -7.689,
+        -7.451,
+        -19.81,
+        -19.59
+      ]
+    },
+    {
+      "name": "small lantern gallery post",
+      "rect": [
+        -6.329,
+        -6.091,
+        -19.81,
+        -19.59
+      ]
+    },
+    {
+      "name": "small lantern gallery post",
+      "rect": [
+        5.761,
+        5.999,
+        -1.91,
+        -1.69
+      ]
+    },
+    {
+      "name": "small lantern gallery post",
+      "rect": [
+        7.121,
+        7.359,
+        -1.91,
+        -1.69
+      ]
+    },
+    {
+      "name": "small lantern gallery post",
+      "rect": [
+        6.091,
+        6.329,
+        -7.31,
+        -7.09
+      ]
+    },
+    {
+      "name": "small lantern gallery post",
+      "rect": [
+        7.451,
+        7.689,
+        -7.31,
+        -7.09
+      ]
+    },
+    {
+      "name": "small lantern gallery post",
+      "rect": [
+        5.761,
+        5.999,
+        -14.31,
+        -14.09
+      ]
+    },
+    {
+      "name": "small lantern gallery post",
+      "rect": [
+        7.121,
+        7.359,
+        -14.31,
+        -14.09
+      ]
+    },
+    {
+      "name": "small lantern gallery post",
+      "rect": [
+        6.091,
+        6.329,
+        -19.81,
+        -19.59
+      ]
+    },
+    {
+      "name": "small lantern gallery post",
+      "rect": [
+        7.451,
+        7.689,
+        -19.81,
+        -19.59
+      ]
+    }
+  ]
+}
